@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Adriana ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff4d6d, #ff9a9e);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+}
+
+.container {
+  background: rgba(0,0,0,0.45);
+  padding: 28px;
+  border-radius: 24px;
+  text-align: center;
+  width: 90%;
+  max-width: 420px;
+  z-index: 2;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+.latido {
+  display: inline-block;
+  animation: latir 1.2s infinite;
+}
+
+@keyframes latir {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.buttons {
+  position: relative;
+  height: 140px;
+}
+
+button {
+  padding: 14px 26px;
+  border: none;
+  border-radius: 16px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  position: absolute;
+  transition: 0.3s;
+}
+
+#si {
+  background: #4CAF50;
+  color: white;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+#no {
+  background: #f44336;
+  color: white;
+}
+
+#mensaje {
+  display: none;
+  margin-top: 20px;
+  font-size: 16px;
+  animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* corazones */
+.corazon {
+  position: absolute;
+  animation: flotar 6s linear infinite;
+}
+
+@keyframes flotar {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+
+/* confeti */
+.confeti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  animation: caer 3s linear forwards;
+}
+
+@keyframes caer {
+  from { transform: translateY(-10vh); }
+  to { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>
+    ¿Quieres ser mi San Valentín,  
+    <span class="latido">Adriana</span>? ❤️
+  </h1>
+
+  <div class="buttons">
+    <button id="si" onclick="aceptar()">Sí ❤️</button>
+    <button id="no" onclick="moverNo()">No 💔</button>
+  </div>
+
+  <div id="mensaje">
+    <p>
+      Adriana 💖<br><br>
+      Desde que llegaste a mi vida, todo es mejor.  
+      Tu sonrisa, tu forma de ser y cada momento contigo  
+      hacen que me sienta increíblemente afortunado.  
+      <br><br>
+      No sé qué nos depare el futuro,  
+      pero sí sé que quiero vivirlo contigo.  
+      Gracias por existir y por hacerme tan feliz ❤️
+    </p>
+  </div>
+</div>
+
+<script>
+let tamaño = 18;
+
+function moverNo() {
+  const no = document.getElementById("no");
+  tamaño += 10;
+  document.getElementById("si").style.fontSize = tamaño + "px";
+
+  no.style.left = Math.random() * 250 + "px";
+  no.style.top = Math.random() * 100 + "px";
+}
+
+function aceptar() {
+  document.querySelector(".buttons").style.display = "none";
+  document.getElementById("mensaje").style.display = "block";
+  lanzarConfeti();
+}
+
+function crearCorazon() {
+  const c = document.createElement("div");
+  c.className = "corazon";
+  c.innerHTML = "❤️";
+  c.style.left = Math.random() * 100 + "vw";
+  c.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(c);
+  setTimeout(() => c.remove(), 6000);
+}
+
+function lanzarConfeti() {
+  for (let i = 0; i < 80; i++) {
+    const f = document.createElement("div");
+    f.className = "confeti";
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.background = `hsl(${Math.random()*360},100%,50%)`;
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 3000);
+  }
+}
+
+setInterval(crearCorazon, 400);
+</script>
+
+</body>
+</html>
+
